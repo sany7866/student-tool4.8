@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Helper Tool</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+  body { font-family: Arial, sans-serif; margin:0; background:#f9f9f9; }
+
+  header {
+    display:flex; justify-content:space-between; align-items:center;
+    padding:15px 20px; background:#004aad; color:white;
+  }
+
+  header a {
+    color:white; text-decoration:none; font-weight:bold;
+    margin-right:15px; cursor:pointer;
+  }
+
+  .nav-right { display:flex; align-items:center; gap:10px; }
+
+  .support { position:relative; }
+
+  .support-menu {
+    display:none;
+    position:absolute;
+    top:35px;
+    right:0;
+    background:white;
+    color:black;
+    border:1px solid #ccc;
+    border-radius:5px;
+    padding:10px;
+    z-index:100;
+    min-width:150px;
+  }
+
+  .support-menu a {
+    display:block;
+    margin:8px 0;
+    color:black;
+  }
+
+  .main { display:flex; min-height:calc(100vh - 60px); }
+
+  .sidebar {
+    width:220px;
+    background:#eee;
+    padding:15px;
+  }
+
+  .sidebar h4 { margin-top:20px; }
+
+  .sidebar button {
+    width:100%;
+    margin:8px 0;
+    padding:10px;
+    border:none;
+    background:#4CAF50;
+    color:white;
+    border-radius:6px;
+    cursor:pointer;
+    text-align:left;
+  }
+
+  .content {
+    flex:1;
+    padding:20px;
+  }
+
+  footer {
+    text-align:center;
+    padding:15px;
+    background:#222;
+    color:white;
+  }
+
+  footer a {
+    color:#ddd;
+    margin:0 5px;
+    cursor:pointer;
+  }
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div>
+    <a onclick="goHome()">Home</a>
+    <a onclick="goAbout()">About</a>
+    <a onclick="goContact()">Contact</a>
+  </div>
+
+  <div class="nav-right">
+
+    <!-- ✅ SUPPORT -->
+    <div class="support">
+      <a onclick="toggleSupportMenu()">Support ▼</a>
+
+      <div class="support-menu" id="supportMenu">
+        <a onclick="helpSupport()">Help</a>
+        <a onclick="paymentIssue()">Payment Issue</a>
+        <hr>
+        <a onclick="openLogin()">Login</a>
+        <a onclick="openSignup()">Signup</a>
+      </div>
+    </div>
+
+  </div>
+</header>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <h4>Free Tool</h4>
+    <button onclick="loadPercentageTool()">Percentage</button>
+
+    <h4>Basic Math</h4>
+    <button onclick="loadMathTool()">Math</button>
+    <button onclick="loadArithmeticTool()">Arithmetic</button>
+    <button onclick="loadGeometryTool()">Geometry</button>
+
+    <h4>Advanced</h4>
+    <button onclick="loadAlgebraAdvancedTool()">Algebra Advanced</button>
+    <button onclick="loadTrigonometryTool()">Trigonometry</button>
+    <button onclick="loadCalculusTool()">Calculus</button>
+    <button onclick="loadStatisticsTool()">Statistics</button>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <h2>Welcome to Student Helper Tool</h2>
+    <p>Learn, Solve, Practice – All in One Place</p>
+
+    <div id="tool-area">
+      <p>Select a tool from the sidebar to start.</p>
+    </div>
+
+    <p id="limitMsg" style="color:red;"></p>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Student Helper Tool</p>
+  <p>
+    <a onclick="openDisclaimer()">Disclaimer</a> |
+    <a onclick="openTerms()">Terms</a> |
+    <a onclick="openPrivacy()">Privacy</a>
+  </p>
+</footer>
+
+<!-- JS FILES -->
+<script src="js/auth.js"></script>
+<script src="js/toolsControl.js"></script>
+
+<!-- TOOLS -->
+<script src="js/percentage.js"></script>
+<script src="js/math.js"></script>
+<script src="js/arithmetic.js"></script>
+<script src="js/geometry.js"></script>
+<script src="js/algebra-advanced.js"></script>
+<script src="js/trigonometry.js"></script>
+<script src="js/calculus.js"></script>
+<script src="js/statistics.js"></script>
+
+<!-- OCR -->
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+<!-- MAIN SCRIPT -->
+<script>
+// =====================
+// NAVIGATION (NO POPUP)
+// =====================
+function goHome() {
+  document.getElementById("tool-area").innerHTML =
+    "<h3>Home</h3><p>Welcome to Student Helper Tool.</p>";
+}
+
+function goAbout() {
+  document.getElementById("tool-area").innerHTML =
+    "<h3>About</h3><p>This platform helps students solve math problems easily.</p>";
+}
+
+function goContact() {
+  document.getElementById("tool-area").innerHTML =
+    "<h3>Contact</h3><p>Email: support@studenthelper.com</p>";
+}
+
+// =====================
+// SUPPORT MENU
+// =====================
+function toggleSupportMenu() {
+  const menu = document.getElementById("supportMenu");
+  menu.style.display = (menu.style.display === "block") ? "none" : "block";
+}
+
+function helpSupport() {
+  document.getElementById("tool-area").innerHTML =
+    "<h3>Help</h3><p>Use sidebar tools to solve problems step-by-step.</p>";
+}
+
+function paymentIssue() {
+  document.getElementById("tool-area").innerHTML =
+    "<h3>Payment Issue</h3><p>Contact support for payment problems.</p>";
+}
+
+// =====================
+// FOOTER
+// =====================
+function openPrivacy() {
+  document.getElementById("tool-area").innerHTML =
+    "<h3>Privacy Policy</h3><p>Your data is सुरक्षित.</p>";
+}
+
+function openTerms() {
+  document.getElementById("tool-area").innerHTML =
+    "<h3>Terms</h3><p>Use this tool responsibly.</p>";
+}
+
+function openDisclaimer() {
+  document.getElementById("tool-area").innerHTML =
+    "<h3>Disclaimer</h3><p>Results are for educational purposes.</p>";
+}
+
+// =====================
+// AUTH (NO POPUP)
+// =====================
+function openSignup() {
+  document.getElementById("tool-area").innerHTML =
+    "<h3>Signup</h3><p>Signup form will be here.</p>";
+}
+
+function openLogin() {
+  document.getElementById("tool-area").innerHTML =
+    "<h3>Login</h3><p>Login form will be here.</p>";
+}
+</script>
+
+</body>
+</html>
